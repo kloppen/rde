@@ -71,24 +71,22 @@ load_rde_var <- function(use.cache = FALSE,
   }
 
   tryCatch({
-      load_fcn_sub <- substitute(load.fcn)
-      load_fcn_result <- eval(load_fcn_sub, environment())
+    load_fcn_sub <- substitute(load.fcn)
+    load_fcn_result <- eval(load_fcn_sub, environment())
 
-      if (!isTRUE(all.equal(cache_data, load_fcn_result))) {
-        warning("Cached data is different from loaded data")
-      }
-
-      return(load_fcn_result)
-    },
-    error = function(e) {
-      message(paste(
-        "Error raised when loading new data, using cahced data instead.",
-        e,
-        sep = "\n"
-      ))
-      return(cache_data)
+    if (!isTRUE(all.equal(cache_data, load_fcn_result))) {
+      warning("Cached data is different from loaded data")
     }
-  )
+
+    load_fcn_result
+  }, error = function(e) {
+    message(paste(
+      "Error raised when loading new data, using cahced data instead.",
+      e,
+      sep = "\n"
+    ))
+    cache_data
+  })
 }
 
 decode_cache <- function(cache) {
@@ -116,7 +114,7 @@ decode_cache <- function(cache) {
           directly from copy_rde_var()?")
   }
 
-  return(cache_data)
+  cache_data
 }
 
 base64_decode <- function(txt) {
@@ -148,11 +146,11 @@ base64_decode <- function(txt) {
       c3 <- which(b64 == substr(ch, 4, 4)) - 1
       r[3] <- r[3] + c3
     }
-    return(c(
+    c(
       as.raw(r[1]),
       as.raw(r[2]),
       as.raw(r[3])
-    ))
+    )
   }))
-  return(res)
+  res
 }

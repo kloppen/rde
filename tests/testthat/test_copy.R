@@ -45,8 +45,11 @@ test_that("copied data.frame (line breaks) can be encoded and decoded", {
 })
 
 test_vector <- function(vec, add.linebreaks) {
-  encoded <- copy_rde_var(vec, line.width = if (add.linebreaks) 80L else -1L,
-                           no.clipboard = TRUE)
+  encoded <- copy_rde_var(  # nolint
+    vec,
+    line.width = if (add.linebreaks) 80L else -1L,
+    no.clipboard = TRUE
+  )
   expect_type(encoded, "character")  # nolint
   expect_equal(grepl("\\n", encoded), add.linebreaks)  # nolint
   decoded <- load_rde_var(use.cache = TRUE, load.fcn = {}, encoded)  # nolint
