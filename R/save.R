@@ -44,7 +44,7 @@
 #' @export
 #' @importFrom clipr write_clip
 #'
-copy_rde_var <- function(var, line.width=80L, no.clipboard=FALSE) {
+copy_rde_var <- function(var, line.width = 80L, no.clipboard = FALSE) {
   on.exit({
     close(con)
   })
@@ -96,14 +96,12 @@ base64_encode <- function(bin_data) {  #nolint cyclomatic
     r2 <- if (i * 3 + 2 < length(bin_data)) bin_data[i * 3 + 3] else raw(0)
     if (length(r0) == 0 && length(r1) == 0 && length(r2) == 0) {
       break  # should never get here
-    }
-    else if (length(r1) == 0 && length(r2) == 0) {
+    } else if (length(r1) == 0 && length(r2) == 0) {
       num <- as.integer(r0) * 2 ^ 16
       c0 <- bitwShiftR(bitwAnd(num, 0xFC0000), 18)
       c1 <- bitwShiftR(bitwAnd(num, 0x3F000), 12)
       b64data <- c(b64data, b64[c0 + 1], b64[c1 + 1], padding, padding)
-    }
-    else if (length(r2) == 0) {
+    } else if (length(r2) == 0) {
       num <- as.integer(r0) * 2 ^ 16 + as.integer(r1) * 2 ^ 8
       c0 <- bitwShiftR(bitwAnd(num, 0xFC0000), 18)
       c1 <- bitwShiftR(bitwAnd(num, 0x3F000), 12)
@@ -120,5 +118,5 @@ base64_encode <- function(bin_data) {  #nolint cyclomatic
   }
 
   b64data <- paste0(b64data, collapse = "")
-  return(b64data)
+  b64data
 }

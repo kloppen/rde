@@ -24,8 +24,10 @@ if (requireNamespace("lintr", quietly = TRUE)) {
 
     if (!is.null(find_package("."))) {
       expect_lint_free(
-        linters = with_defaults(
-          object_name_linter(styles = c("dotted.case", "snake_case"))
+        linters = linters_with_defaults(
+          object_name_linter = object_name_linter(
+            styles = c("dotted.case", "snake_case")
+          )
         )
       )
     }
